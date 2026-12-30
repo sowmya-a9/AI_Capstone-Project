@@ -12,4 +12,4 @@ COPY backend/ ./backend/
 COPY run_app.py .
 COPY --from=client-build /app/client/dist ./client/dist
 ENV DEBUG=False
-CMD ["sh", "-c", "gunicorn --chdir backend --bind 0.0.0.0:$PORT app:create_app()"]
+CMD ["sh", "-c", "gunicorn --chdir backend --bind 0.0.0.0:$PORT 'app:create_app()'"]
